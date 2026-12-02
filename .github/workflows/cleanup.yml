@@ -28,4 +28,4 @@ jobs:
         env:
           SUPABASE_URL: https://hvknublnmvduvamjqynt.supabase.co
           SUPABASE_CLEANUP_SECRET: ${{ secrets.SUPABASE_CLEANUP_SECRET }}
-          DRY_RUN: 'true'
+          DRY_RUN: 'false'
