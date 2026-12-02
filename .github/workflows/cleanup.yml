@@ -2,6 +2,8 @@ name: Purge expired SongBank trash
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '21 3 * * *'
 
 permissions:
   contents: read
@@ -23,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - name: Check expired trash
+      - name: Purge expired trash
         run: node scripts/cleanup.mjs
         env:
           SUPABASE_URL: https://hvknublnmvduvamjqynt.supabase.co
