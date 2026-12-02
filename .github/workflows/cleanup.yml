@@ -1,0 +1,31 @@
+name: Purge expired SongBank trash
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: songbank-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: songbank-maintenance
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check expired trash
+        run: node scripts/cleanup.mjs
+        env:
+          SUPABASE_URL: https://hvknublnmvduvamjqynt.supabase.co
+          SUPABASE_CLEANUP_SECRET: ${{ secrets.SUPABASE_CLEANUP_SECRET }}
+          DRY_RUN: 'true'
